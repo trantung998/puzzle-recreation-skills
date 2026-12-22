@@ -12,6 +12,7 @@ spec.loader.exec_module(il)
 
 SKILLS = [
     "recreate-puzzle-gameplay",
+    "puzzle-media-analysis",
     "puzzle-evidence-extraction",
     "puzzle-gameplay-build",
     "puzzle-gameplay-verification",
@@ -56,7 +57,7 @@ class DryRunTests(Base):
     def test_dry_run_reports_would_create_and_changes_nothing(self):
         code, entries = self.run_main(["--harness", "claude", "--dry-run"])
         self.assertEqual(code, 0)
-        self.assertEqual(len(entries), 5)
+        self.assertEqual(len(entries), len(SKILLS))
         self.assertTrue(all(e["status"] == "would-create" for e in entries))
         self.assertEqual(self.calls, [])
         self.assertFalse(os.path.exists(self.claude))
@@ -75,7 +76,7 @@ class CreateTests(Base):
         self.assertEqual(code, 0)
         self.assertEqual({e["skill"] for e in entries}, set(SKILLS))
         self.assertTrue(all(e["status"] == "created" for e in entries))
-        self.assertEqual(len(self.calls), 5)
+        self.assertEqual(len(self.calls), len(SKILLS))
         link, target = [c for c in self.calls if c[0].endswith("unity-apk-decompile")][0]
         self.assertEqual(os.path.normcase(link), os.path.normcase(os.path.join(self.claude, "unity-apk-decompile")))
         self.assertEqual(os.path.normcase(target), os.path.normcase(os.path.join(self.canonical, "unity-apk-decompile")))
@@ -129,7 +130,7 @@ class ExistingTests(Base):
         e = self.by(entries, "claude", "puzzle-evidence-extraction")
         self.assertEqual(e["status"], "skipped-exists")
         self.assertTrue(os.path.isfile(os.path.join(existing, "mine.txt")))
-        self.assertEqual(len(self.calls), 4)
+        self.assertEqual(len(self.calls), len(SKILLS) - 1)
 
     def test_link_to_a_different_target_is_skipped(self):
         elsewhere = os.path.join(self.tmp, "elsewhere")
@@ -166,9 +167,9 @@ class HarnessSelectionTests(Base):
     def test_all_is_the_default_and_covers_both(self):
         code, entries = self.run_main(["--dry-run"])
         self.assertEqual({e["harness"] for e in entries}, {"claude", "codex"})
-        self.assertEqual(len(entries), 10)
+        self.assertEqual(len(entries), 2 * len(SKILLS))
         code, entries = self.run_main(["--harness", "all", "--dry-run"])
-        self.assertEqual(len(entries), 10)
+        self.assertEqual(len(entries), 2 * len(SKILLS))
 
     def test_unknown_harness_is_rejected(self):
         with self.assertRaises(SystemExit):

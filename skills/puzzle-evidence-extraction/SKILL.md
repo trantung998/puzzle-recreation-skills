@@ -32,6 +32,9 @@ game-design intuition, and never an existing reconstruction.
   Cite the saved path, Evidence ID and exact row or branch in the relevant inventory
   (for catalog order, in the phase index). Keep the manifest schema unchanged.
   A loader lookup does not replace the original catalog or decoded level bytes.
+- Optional `evidence/media.md`: reuse the inspected sources and exact locators.
+  If references exist but no report does, use `puzzle-media-analysis` before the
+  first phase needing them. If unavailable, follow the visual inventory's fallback.
 
 Outputs: `evidence/levels/manifest.json`, `evidence/levels/<name>.json`,
 `evidence/mechanics.md`, `evidence/visuals.md`, `evidence/native/*.c`.
@@ -76,6 +79,9 @@ Details: [level storage patterns](references/level-storage-patterns.md).
 7. Mechanics present in metadata but unused by the N levels: one line each, out of scope.
    List them as plain bullets, never as `## Name (`id`)` headings: every such heading
    requires a pointer probe under `check_evidence.py --strict --mechanics`.
+8. Cite relevant media IDs and timestamps alongside each rule. Keep an observed
+   outcome separate from its possible cause. Flag version or level conflicts rather
+   than generalizing from one playthrough. Media alone never supplies a native branch.
 
 ## Visual and audio inventory (phase `visuals`)
 

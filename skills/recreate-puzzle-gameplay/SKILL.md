@@ -11,12 +11,14 @@ Nine phases from APK to handoff, asking nothing mid-run. `<dir>`: the work direc
 ## Inputs
 
 Required: APK/XAPK/APKS/APKM path, level count N, Unity project path. Optional: reference
-images/videos. Take missing values from an existing run first (run layout §5); ask once,
+screenshots, local videos or YouTube links. For analysis alone, route directly to
+`puzzle-media-analysis` without asking for recreation inputs. For a recreation,
+take missing values from an existing run first (run layout §5); ask once,
 at invocation, for any still missing. Never ask later.
 
 ## First actions, every invocation
 
-1. `python3 <skill>/scripts/progress.py init --apk <apk> --levels <N> --project <project> [--workdir <dir>] [--references <files>]`
+1. `python3 <skill>/scripts/progress.py init --apk <apk> --levels <N> --project <project> [--workdir <dir>] [--references "<path-or-URL>" ...]`
    resumes a run or refuses changed inputs. Exit 2 or 1: stop, reporting `refused` or `error`.
 2. Re-hash the recorded artifacts (run layout §5). One missing or changed:
    `progress.py reset --workdir <dir> --from <phase>`, redo. None recorded, or an expected
@@ -24,6 +26,8 @@ at invocation, for any still missing. Never ask later.
    done but `handoff.md` lists BLOCKED/NOT RUN items whose condition is gone: `reset --from
    verify`; redo verify, game-notes, final handoff, each `complete`d. Else resume at `next_phase`.
 3. Read `decisions.md`. Append only.
+4. With references, use `puzzle-media-analysis` during intake (run layout §3)
+   or for newly supplied media on resume (§5). This is not an extra phase.
 
 Never edit `progress.json` by hand.
 

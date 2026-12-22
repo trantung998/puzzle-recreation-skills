@@ -1,10 +1,10 @@
 # Harness compatibility: OpenCode, Codex, Claude Code
 
-The skill set is five directories, each `<skill-id>/SKILL.md` with only `name` and
+The skill set is six directories, each `<skill-id>/SKILL.md` with only `name` and
 `description` in the frontmatter:
 
 `recreate-puzzle-gameplay`, `unity-apk-decompile`, `puzzle-evidence-extraction`,
-`puzzle-gameplay-build`, `puzzle-gameplay-verification`.
+`puzzle-gameplay-build`, `puzzle-gameplay-verification`, `puzzle-media-analysis`.
 
 Canonical install: `~/.agents/skills/<skill-id>/` (Windows: `%USERPROFILE%\.agents\skills\`;
 macOS: `/Users/<you>/.agents/skills/`, a hidden folder — `Cmd+Shift+.` shows it in Finder).
@@ -35,7 +35,7 @@ publisher API digests but were not run.
 | Codex (CLI, IDE extension, desktop app) | `$HOME/.agents/skills/`. Does not read `~/.claude/skills/`. Symlinked skill folders are followed (documented; not verified on this machine). | `.agents/skills/` in every directory from the launch directory up to the repository root (documented; not verified on this machine) | Two skills with the same `name` are not merged; both can be listed (documented; not verified on this machine) |
 | Claude Code | `~/.claude/skills/<skill-id>/`. Does not read `~/.agents/skills/`. A skill entry may be a link to a directory elsewhere (documented); a junction worked here. | `<project>/.claude/skills/<skill-id>/`, also in parent directories up to the repository root | Enterprise over personal over project, per the Claude Code documentation (not verified on this machine) |
 
-What the machine checks showed:
+What the machine checks showed for the original five skills before media analysis:
 
 - OpenCode listed all five skills with paths under `C:\Users\melod\.agents\skills\`, before
   and after the Claude Code links were created, with no duplicate IDs.
@@ -72,7 +72,7 @@ By hand, on Windows, a directory junction (no admin rights needed), from `cmd`:
 mklink /J "%USERPROFILE%\.claude\skills\recreate-puzzle-gameplay" "%USERPROFILE%\.agents\skills\recreate-puzzle-gameplay"
 ```
 
-From PowerShell, wrap it: `cmd /c mklink /J "<link>" "<target>"`. Repeat for the other four
+From PowerShell, wrap it: `cmd /c mklink /J "<link>" "<target>"`. Repeat for the other five
 skill IDs. Create `%USERPROFILE%\.claude\skills` first if it is missing.
 
 By hand, on Unix (Linux, macOS), a symbolic link:
@@ -82,7 +82,7 @@ mkdir -p ~/.claude/skills
 ln -s ~/.agents/skills/recreate-puzzle-gameplay ~/.claude/skills/recreate-puzzle-gameplay
 ```
 
-Repeat for the other four. Codex needs no link while the skills live in `~/.agents/skills/`.
+Repeat for the other five. Codex needs no link while the skills live in `~/.agents/skills/`.
 
 The per-game notes skill is written to `<project>/.agents/skills/<game-slug>-notes/`.
 OpenCode and Codex find it when started inside the project. For Claude Code, the user may

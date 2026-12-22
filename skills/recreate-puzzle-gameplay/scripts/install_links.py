@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Link the five puzzle-recreation skills into other harnesses' skill folders.
+"""Link the puzzle-recreation skills into other harnesses' skill folders.
 
 Usage: python3 install_links.py [--harness claude|codex|all] [--dry-run]
 
@@ -23,6 +23,7 @@ except ImportError:
 
 SKILLS = [
     "recreate-puzzle-gameplay",
+    "puzzle-media-analysis",
     "puzzle-evidence-extraction",
     "puzzle-gameplay-build",
     "puzzle-gameplay-verification",

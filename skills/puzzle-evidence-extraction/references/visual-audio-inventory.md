@@ -127,9 +127,16 @@ out of scope.
 
 ## Reference images and video (when supplied)
 
-- Record file, resolution, duration and frame rate. Extract frames at a fixed interval
-  with exact timestamps (for example with ffmpeg if available) into `evidence/frames/`.
-- Each behaviour you read from a frame is `Observed`, with file and timestamp.
+- Prioritize the visual breakdown in `evidence/media.md`. Carry layer and style
+  cues, UI boxes and spacing, VFX layers, animation beats and motion samples into
+  the relevant component tables with units, timing bounds and source IDs. Distinguish
+  measured screen values from asset or engine parameters.
+- Use `puzzle-media-analysis` and cite `evidence/media.md` claim IDs with the source
+  file or YouTube ID, region and timestamp where applicable. If the skill is missing,
+  inspect accessible images and video frames directly, record known dimensions,
+  duration, frame rate and sample times, and label inaccessible evidence `Unknown`.
+- A still proves only visible content. Use `Observed` for behavior seen across
+  continuous footage, never for actions guessed from a still or transcript.
 - Measure positions in pixels and normalize to the frame size. Frame sampling limits
   timing: do not claim durations finer than the interval.
 - Say what the clip does not show (for example, no level clear). Those parts stay

@@ -24,6 +24,7 @@ the slug and the path; pass `--workdir` only to override). Every file below has 
 |   |-- work/                    # targets.tsv, native-code/*.c, _index.tsv, ghidra-project/
 |   `-- export/ExportedProject/Assets   # AssetRipper export
 |-- evidence/                # puzzle-evidence-extraction
+|   |-- media.md, frames/        # optional report and samples by puzzle-media-analysis
 |   |-- levels/manifest.json     # the N selected base levels, path IDs, encoding chain, hashes
 |   |-- levels/<name>.json       # decoded level data, original field names, bytes as decoded
 |   |-- mechanics.md             # one labelled entry per mechanic
@@ -89,6 +90,11 @@ are PASS and the others are PASS, BLOCKED or NOT RUN with reasons; any FAIL goes
    version; `git status --porcelain` (read only) if it is a repository; references given.
 3. Write those values to `intake.md` and one `RECORD` line each to `decisions.md`.
    A dirty user scene is recorded here; it is never a question to the user.
+   For references, pass each absolute path or YouTube URL as a separate quoted
+   `--references` value at init (one flag for the list). Identify chat-only images by
+   attachment name or ordinal. Have `puzzle-media-analysis` inspect all supplied media
+   into `evidence/media.md`. If absent, record only directly inspected frame contents
+   with exact locators and mark unavailable evidence `Unknown`. Continue on access gaps.
 4. Not a Unity project (no `ProjectSettings/ProjectVersion.txt`): spec §2 normally expects
    an existing project, so this is the exception. If the path is missing or an empty
    folder, and an installed Editor with `unity-cli` (or batchmode `-createProject`) can
@@ -199,7 +205,12 @@ On every invocation, before any phase work:
    or artifacts, so an interrupted redo resumes at the right phase. An unknown phase name
    exits 2 and changes nothing.
 4. **Read `decisions.md` in full.** Earlier `Inferred` lines stay in force. Append only.
-5. **Continue at `next_phase`.** Its own outputs may be absent; that is expected.
+5. **New media explicitly supplied on resume:** `init` does not update `inputs.references`.
+   Log additions in `decisions.md` and extend `evidence/media.md` as in §3. Preserve
+   existing IDs. If new findings affect completed mechanics or visuals, log the change
+   and use `progress.py reset --workdir "<dir>" --from <earliest affected phase>`
+   before continuing. Do not reset just because a URL is inaccessible.
+6. **Continue at `next_phase`.** Its own outputs may be absent; that is expected.
 
 A content gap you notice in a done phase's output (fewer levels than N, a cut-off file)
 falls under the second row: an `EVENT` line and a targeted fix by the phase that needs

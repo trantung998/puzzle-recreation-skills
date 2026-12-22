@@ -11,6 +11,7 @@ allows, and fast level switching. Works in OpenCode, Codex and Claude Code, on W
 puzzle-recreation-skills/
 |-- skills/
 |   |-- recreate-puzzle-gameplay/      # entry point: orchestrates the 9 phases, tools, resume, handoff
+|   |-- puzzle-media-analysis/         # screenshots, YouTube links and local videos, with or without APK
 |   |-- puzzle-evidence-extraction/    # levels, mechanic rules, visual/audio parameters, evidence labels
 |   |-- puzzle-gameplay-build/         # build into Assets/<GameSlug>/, level switcher, asset import
 |   |-- puzzle-gameplay-verification/  # model contracts, real pointer smoke, sample win, check_evidence.py
@@ -24,7 +25,7 @@ puzzle-recreation-skills/
 
 ## Install
 
-1. Copy the five folders in `skills/` into `~/.agents/skills/`
+1. Copy the six folders in `skills/` into `~/.agents/skills/`
    (Windows: `%USERPROFILE%\.agents\skills\`). Do not overwrite an existing folder with the same
    name without checking it first.
 2. OpenCode and Codex scan `~/.agents/skills` — nothing else to do.
@@ -56,9 +57,20 @@ Ask your agent, for example:
 > Use the recreate-puzzle-gameplay skill. APK: `D:/games/MyPuzzle.xapk`, levels: 20,
 > Unity project: `D:/Unity/MyPuzzleRecreation`.
 
-Optional: add reference screenshots or gameplay video paths. The run is autonomous; it writes a
+Optional: add screenshots, gameplay video paths or YouTube links. The media report
+goes in `evidence/media.md`. The run is autonomous; it writes a
 work directory `<APK folder>/<GameSlug>-recreation/` (progress, decisions, evidence, checks,
 handoff) and can be resumed by invoking the skill again.
+
+For analysis alone, attach images or supply a link without an APK or project:
+
+> Dùng puzzle-media-analysis phân tích ảnh đính kèm: bàn chơi, HUD và các ô bị che.
+
+> Phân tích gameplay trong link YouTube này từ 00:15 đến 00:40. Tách thao tác nhìn
+> thấy khỏi luật suy đoán và ghi mốc thời gian.
+
+The agent needs access to the actual frames. If playback is unavailable, provide
+a local clip or screenshots. A transcript alone cannot establish visual behavior.
 
 ## Requirements
 
@@ -100,5 +112,5 @@ python3 -m unittest discover -s ~/.agents/skills/puzzle-gameplay-verification/te
 bash ~/.agents/skills/unity-apk-decompile/tests/test_tools_env.sh   # Git Bash on Windows
 bash ~/.agents/skills/unity-apk-decompile/tests/test_ghidra_decompile.sh
 bash ~/.agents/skills/unity-apk-decompile/tests/test_in_env.sh
-python3 tools/validate_skills.py ~/.agents/skills/recreate-puzzle-gameplay ~/.agents/skills/puzzle-evidence-extraction ~/.agents/skills/puzzle-gameplay-build ~/.agents/skills/puzzle-gameplay-verification
+python3 tools/validate_skills.py ~/.agents/skills/recreate-puzzle-gameplay ~/.agents/skills/puzzle-media-analysis ~/.agents/skills/puzzle-evidence-extraction ~/.agents/skills/puzzle-gameplay-build ~/.agents/skills/puzzle-gameplay-verification
 ```
