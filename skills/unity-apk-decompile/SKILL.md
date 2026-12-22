@@ -17,6 +17,10 @@ Logic nằm trong code; **số liệu (level, cân bằng, màu, tốc độ) n�
 
 ## Quy trình
 
+Sau triage (bước 1), nếu có REA MCP, làm theo [quy trình REA](references/rea-mcp.md)
+để đối chiếu metadata IL2CPP và đọc từng hàm khi phù hợp. Các lệnh bên dưới là
+đường local; REA không thay dump chuẩn của quy trình chín phase hay export asset.
+
 **Bước 0 – tái sử dụng:** xem thư mục dự án đã có `dump.cs`/`script.json`, `ghidra-project`,
 export AssetRipper hoặc ghi chú `.md` chưa. Nếu cùng build (cùng version/SHA-256) thì dùng lại
 (`dump_class.py` đọc được cả `dump.cs` cũ của Il2CppDumper).
@@ -82,7 +86,7 @@ class generic đó (`dump_class.py ... --bases`).
 ## Rẽ nhánh theo ROUTE của triage
 
 - **Mono** (`Managed/Assembly-CSharp.dll` có thật, không có `libil2cpp.so`): đây là IL thật → `ilspycmd -p -o out Assembly-CSharp.dll` (`dotnet tool install -g ilspycmd`) cho ra C# gần như nguồn. Không cần Ghidra.
-- **IL2CPP arm64**: quy trình trên. Thay thế/bổ sung: REA `inspect_il2cpp_metadata` với `binary_path` (chỉ 64-bit, metadata v24/27/29/31/39) cho tên + địa chỉ không cần .NET.
+- **IL2CPP arm64**: ưu tiên REA `inspect_il2cpp_metadata` với `binary_path` để tra nhanh tên và địa chỉ; vẫn chạy bước 2 khi cần bộ file chuẩn.
 - **IL2CPP chỉ armv7**: quy trình trên (REA không link được binary 32-bit: `unsupported_target`). Nếu kiếm được split `arm64-v8a` **cùng version** thì dùng nó: pseudocode sạch hơn.
 - **Metadata không có magic `0xFAB11BAF`** (bị mã hoá) hoặc không có file: dumper sẽ hỏng. Cần dump metadata từ bộ nhớ lúc chạy (Frida, thiết bị được phép) → xem `references/troubleshooting.md`.
 - **Il2CppInspectorRedux báo version không hỗ trợ** (metadata mới hơn bản 2026.2): thử Cpp2IL (`~/.net/Cpp2IL` nếu có) hoặc REA `inspect_il2cpp_metadata`; không hạ version trong header metadata.
@@ -123,6 +127,6 @@ giữ tên gốc (`Ns.Outer.<Load>d__5$$MoveNext`). Chi tiết mẫu ARM32/ARM64
 
 - `references/reading-il2cpp-pseudocode.md` – struct IL2CPP, mẫu PIC ARM32 / GOT ARM64, generic, interface call, cách dọn hàm.
 - `references/troubleshooting.md` – lỗi Ghidra/REA/dumper/AssetRipper, metadata mã hoá, PairIP, gộp XAPK.
-- Skill `reverse-engineer-anything` (REA) khi cần thao tác MCP: `inspect_il2cpp_metadata`, `procedure_pseudo_code`, Frida/adb.
+- [REA MCP](references/rea-mcp.md) – chọn công cụ, đọc Evidence và đóng target; không cần skill riêng.
 
 Chỉ phân tích game bạn sở hữu hoặc được phép phân tích; mục tiêu là hiểu/tái hiện cơ chế, không crack, gỡ DRM hay giả mạo thanh toán.

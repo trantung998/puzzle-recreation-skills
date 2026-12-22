@@ -27,6 +27,11 @@ game-design intuition, and never an existing reconstruction.
 - `decompile/`: `unpacked/`, `il2cpp-out/dump.cs`, `script.json`, `stringliteral.json`,
   `export/ExportedProject/Assets`, `work/native-code/*.c`.
 - `decisions.md`: append only.
+- Optional `decompile/rea/<phase>/index.md` and saved Evidence. For a missing
+  loader, rule or effect trigger, follow `unity-apk-decompile` → `references/rea-mcp.md`.
+  Cite the saved path, Evidence ID and exact row or branch in the relevant inventory
+  (for catalog order, in the phase index). Keep the manifest schema unchanged.
+  A loader lookup does not replace the original catalog or decoded level bytes.
 
 Outputs: `evidence/levels/manifest.json`, `evidence/levels/<name>.json`,
 `evidence/mechanics.md`, `evidence/visuals.md`, `evidence/native/*.c`.
@@ -56,7 +61,10 @@ Details: [level storage patterns](references/level-storage-patterns.md).
 1. Census the N decoded levels: every field path and every value actually used.
 2. Map each field to its class and offset in `dump.cs`, then to the methods that read it.
 3. Decompile those methods with `unity-apk-decompile` (targeted list, never the whole
-   binary). Copy the read `.c` files into `evidence/native/`. For Mono, ILSpy C#
+   binary). Copy the read `.c` files, including REA pseudocode, into `evidence/native/`.
+   Cite the method, RVA and provider address separately. Metadata alone proves
+   schema, not a rule; a static effect trigger does not show how it looked.
+   For Mono, ILSpy C#
    replaces `dump.cs` and pseudocode; a decompiled C# branch you read is `Proven`.
 4. Write one entry per mechanic from [the mechanic template](templates/mechanic-entry.md),
    including reject and boundary cases.
@@ -92,7 +100,8 @@ When you choose an `Inferred` value, write it into the entry and append it to
 
 After each phase, with the `recreate-puzzle-gameplay` skill directory as `<orchestrator>`:
 `python3 <orchestrator>/scripts/progress.py complete --workdir <dir> --phase level-catalog --artifact <dir>/evidence/levels/manifest.json`
-(likewise `mechanics` with `mechanics.md`, `visuals` with `visuals.md`). Without that
+(likewise `mechanics` with `mechanics.md`, `visuals` with `visuals.md`). Append the
+phase's REA index, saved sources and native copies when used (run layout §4). Without that
 skill, keep the same layout and say that progress was not recorded.
 
 ## Common mistakes

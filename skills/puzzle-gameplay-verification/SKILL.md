@@ -16,6 +16,10 @@ unverified template text: adapt and verify it first. Commands and Editor handlin
 - `progress.json` (`slug`, `inputs.levels` = N), `evidence/mechanics.md` (claim rows), `evidence/levels/manifest.json`, and optional reference photos or video.
 - Build output: `LevelCatalog`, `IGameSession`, `LevelSwitcherOverlay` (fixed names). Code indices are 0-based; check ids are `level-<index+1>`.
 - Every run goes into a fresh `checks/<run-id>/`. Never reuse one. `<skill dir>`: this skill's folder.
+- For claims citing REA, check the saved record against its phase index, APK hash
+  and exact branch before deriving expected results. Resolve missing or conflicting
+  sources with `puzzle-evidence-extraction` before freezing the run. REA Evidence
+  is not a model result, pointer receipt or screenshot of the current build.
 
 ## What "done" means
 

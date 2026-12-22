@@ -47,6 +47,10 @@ installs only missing tools, pinned and hash-checked. Never pick versions, paths
 "latest". Exit 3: stop (run layout §6); each `detail` is the user's unblock step, never
 run by you. Optional `level-decoders` failed: continue (run layout §4).
 
+After triage, use `unity-apk-decompile` → `references/rea-mcp.md` when REA MCP
+is available. Keep the local artifacts. Include cited REA files in the owning
+phase's `--artifact` list (run layout §4); REA is not a separate phase or gate.
+
 ## Decide, record, continue
 
 Evidence missing: choose the most reasonable value and append its `Inferred` line

@@ -36,7 +36,7 @@ Instruction Finder, Non-Returning Functions - Discovered, Stack.
 | `Permission denied` khi chạy `Il2CppInspector` (Linux/macOS) | Zip phát hành lưu file 0644; `ensure_tools.py` (post `exec-bits`) và `run_il2cppinspector.sh` tự `chmod +x` |
 | `No exact match for IL2CPP APIs found in binary` | Vô hại: chỉ ảnh hưởng C++ scaffolding, không ảnh hưởng `dump.cs`/`script.json` |
 | Il2CppDumper: `Metadata file supplied is not a supported version[39]` | Il2CppDumper dừng ở v31. Dùng `run_il2cppinspector.sh`; không sửa version trong header metadata |
-| Metadata mới hơn mức Inspector hỗ trợ / crash khi đọc metadata | Cpp2IL; hoặc REA `inspect-il2cpp-metadata` (v24/27/29/31/39) |
+| Metadata mới hơn mức Inspector hỗ trợ / crash khi đọc metadata | Cpp2IL; hoặc REA MCP `inspect_il2cpp_metadata` (v24/27/29/31/39) |
 | `CodeRegistration`/`MetadataRegistration` không tìm được | `.so` bị pack/mã hoá (kiểm tra triage `protection`) hoặc sai cặp so+metadata. Dump `.so` từ bộ nhớ (Inspector đọc được ELF dump với `--image-base`) |
 | `dump.cs` có tên nhưng địa chỉ lệch | `.so` và metadata khác build – lấy cả hai từ cùng một XAPK |
 | Vài `StringLiteral` rỗng trong `stringliteral.json` | Inspector cắt literal bắt đầu bằng ký tự `\0` (đo: 30/29 048 chuỗi); tra literal nhị phân trong asset |
@@ -55,7 +55,8 @@ Dấu hiệu: không có magic `AF 1B B1 FA` ở đầu file, file không tồn 
 | Lỗi | Xử lý |
 |---|---|
 | `unsupported_target: only 64-bit little-endian images` | Binary armv7: dùng `run_il2cppinspector.sh` (REA vẫn đọc được metadata riêng) |
-| `provider_timeout` (`ghidra.startup_timeout_ms`, 330 s) khi decompile | REA để Ghidra import + analyze; với lib lớn hãy dùng `ghidra_decompile.sh` của skill. Nếu vẫn dùng REA: `REA_GHIDRA_STARTUP_TIMEOUT_MS=1800000` và tăng timeout phía client; không lặp lại cùng một lời gọi đã timeout |
+| `provider_timeout` | Giữ Evidence đã có. Với thư viện lớn dùng `ghidra_decompile.sh` theo danh sách. Nếu tiếp tục REA, chỉ điều chỉnh tham số và giới hạn server chỉ rõ qua `update_analysis_settings`; đợi cleanup xong trước khi thử lại. |
+| Client hết thời gian, không có kết quả REA | Không coi là server đã dừng. Không gửi lại yêu cầu chưa rõ trạng thái; báo cần tăng thời hạn client đủ cho phân tích, cleanup và trả kết quả. |
 | `unsupported-pointer-encoding` | Android packed relocations (APS2) – dùng `run_il2cppinspector.sh` |
 
 ## AssetRipper

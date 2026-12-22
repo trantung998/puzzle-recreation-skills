@@ -19,6 +19,7 @@ the slug and the path; pass `--workdir` only to override). Every file below has 
 |-- decompile/               # unity-apk-decompile, with W=<dir>/decompile
 |   |-- triage.json, paths.env   # unity_triage.py: backend, ABI, metadata version, ROUTE
 |   |-- unpacked/                # base and split APKs unpacked
+|   |-- rea/<phase>/            # optional index.md and retained REA Evidence
 |   |-- il2cpp-out/              # dump.cs, script.json, stringliteral.json, il2cpp.h (IL2CPP)
 |   |-- work/                    # targets.tsv, native-code/*.c, _index.tsv, ghidra-project/
 |   `-- export/ExportedProject/Assets   # AssetRipper export
@@ -150,8 +151,15 @@ Decompile phase:
   for example). A similar name, version string or date is not enough.
 - Run triage with `<dir>/decompile` as its output directory, so `W=<dir>/decompile`.
 - This phase covers triage, ROUTE, the metadata dump (or ILSpy for Mono) and the AssetRipper
-  export. Targeted Ghidra decompiles of single methods belong to `mechanics` and `visuals`,
-  which call `unity-apk-decompile` again for their method lists.
+  export. For IL2CPP with REA MCP, follow `unity-apk-decompile` → `references/rea-mcp.md`
+  after triage. Metadata inspection supplements, never replaces, the section 2 artifacts.
+- For loader, mechanic and visual questions, call `unity-apk-decompile` again in the
+  phase that needs the answer. Use an already analyzed REA target or targeted local Ghidra.
+  Missing REA is not an install failure. Record material gaps in the handoff's Limits.
+- When using REA, add that phase's index, cited records or bundle and cited native
+  copies as extra paths on the same `--artifact` flag as the section 2 outputs.
+  Keep each phase's files separate. On re-completion include the full list again;
+  on resume apply §5 even if the MCP session has ended.
 
 ## 5. Resume
 
